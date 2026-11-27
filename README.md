@@ -1,5 +1,9 @@
 # Salah Tracker
 
+[![Live app](https://img.shields.io/badge/Live%20app-salah--tracker--wu53.vercel.app-6a63e8?style=for-the-badge&logo=vercel)](https://salah-tracker-wu53.vercel.app)
+
+**Try it now: [salah-tracker-wu53.vercel.app](https://salah-tracker-wu53.vercel.app)** (sign in with your Google account and start tracking).
+
 A web app for tracking the five daily prayers. You sign in with Google, and your tracker follows you to every device.
 
 - **One-tap check-in** for Fajr, Dhuhr (Jumu'ah on Fridays), Asr, Maghrib and Isha.
