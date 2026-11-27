@@ -1,0 +1,25 @@
+rules_version = '2';
+
+// Each person can read and write only their own tracker.
+// Data lives at users/{uid}/years/{yyyy} as { days: { "MMDD": 0..31 }, updatedAt }.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid}/years/{year} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+
+      allow create, update: if request.auth != null
+        && request.auth.uid == uid
+        && year.matches('^[0-9]{4}$')
+        && request.resource.data.keys().hasOnly(['days', 'updatedAt'])
+        && request.resource.data.days is map
+        && request.resource.data.days.size() <= 366;
+
+      allow delete: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // Everything else is closed.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
